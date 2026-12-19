@@ -1,0 +1,31 @@
+[package]
+name = "medinfer-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "medinfer"
+path = "src/main.rs"
+
+[dependencies]
+medinfer-core.workspace = true
+medinfer-io.workspace = true
+medinfer-preprocessing.workspace = true
+medinfer-tiling.workspace = true
+medinfer-runtime.workspace = true
+medinfer-postprocessing.workspace = true
+medinfer-benchmark.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ndarray.workspace = true
+rayon.workspace = true
+sha2.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
