@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/medinfer-core",
+    "crates/medinfer-io",
+    "crates/medinfer-preprocessing",
+    "crates/medinfer-tiling",
+    "crates/medinfer-runtime",
+    "crates/medinfer-postprocessing",
+    "crates/medinfer-benchmark",
+    "crates/medinfer-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+medinfer-core = { path = "crates/medinfer-core" }
+medinfer-io = { path = "crates/medinfer-io" }
+medinfer-preprocessing = { path = "crates/medinfer-preprocessing" }
+medinfer-tiling = { path = "crates/medinfer-tiling" }
+medinfer-runtime = { path = "crates/medinfer-runtime" }
+medinfer-postprocessing = { path = "crates/medinfer-postprocessing" }
+medinfer-benchmark = { path = "crates/medinfer-benchmark" }
+
+ndarray = "0.17.2"
+nifti = { version = "0.18.0", features = ["ndarray_volumes"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "api-31", "ndarray", "load-dynamic"] }
+rayon = "1.12.0"
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+sha2 = "0.11.3"
+flate2 = "1.1.11"
+byteorder = "1.5.1"
+half = "2.7.1"
+tempfile = "3.27.0"
+proptest = "1.12.0"
+criterion = "0.8.2"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
