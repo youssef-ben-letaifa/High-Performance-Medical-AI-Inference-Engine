@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img">
+<defs>
+  <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>
+  </linearGradient>
+</defs>
+<rect width="900" height="360" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect width="900" height="52" rx="10" fill="url(#hdrGrad)"/>
+<rect y="42" width="900" height="10" fill="url(#hdrGrad)"/>
+<text x="20" y="24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">E4 In-Process Stage Latency Decomposition</text>
+<text x="20" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Neural kernel (dark) dominates both arms; Rust reduces decode, tile, postprocess, and atomic write</text>
+<line x1="70" y1="82" x2="70" y2="278" stroke="#94a3b8"/>
+<line x1="70" y1="278" x2="870" y2="278" stroke="#94a3b8"/>
+<line x1="70" y1="278.0" x2="870" y2="278.0" stroke="#e2e8f0"/>
+<text x="60" y="282.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#475569">0</text>
+<line x1="70" y1="229.0" x2="870" y2="229.0" stroke="#e2e8f0"/>
+<text x="60" y="233.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#475569">64</text>
+<line x1="70" y1="180.0" x2="870" y2="180.0" stroke="#e2e8f0"/>
+<text x="60" y="184.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#475569">128</text>
+<line x1="70" y1="131.0" x2="870" y2="131.0" stroke="#e2e8f0"/>
+<text x="60" y="135.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#475569">192</text>
+<line x1="70" y1="82.0" x2="870" y2="82.0" stroke="#e2e8f0"/>
+<text x="60" y="86.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" fill="#475569">256</text>
+<text x="20" y="180.0" text-anchor="middle" transform="rotate(-90 20 180.0)" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">Median time (ms)</text>
+<rect x="112.7" y="274.9" width="72.0" height="3.1" fill="#0ea5e9"/>
+<rect x="112.7" y="274.4" width="72.0" height="0.5" fill="#8b5cf6"/>
+<rect x="112.7" y="270.5" width="72.0" height="3.9" fill="#eab308"/>
+<rect x="112.7" y="218.9" width="72.0" height="51.7" fill="#0f172a"/>
+<rect x="112.7" y="214.7" width="72.0" height="4.1" fill="#f97316"/>
+<rect x="112.7" y="212.6" width="72.0" height="2.1" fill="#16a34a"/>
+<text x="148.7" y="207.6" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">85.5 ms</text>
+<text x="148.7" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">RS-ORT-B</text>
+<rect x="214.0" y="274.2" width="72.0" height="3.8" fill="#0ea5e9"/>
+<rect x="214.0" y="269.3" width="72.0" height="4.6" fill="#eab308"/>
+<rect x="214.0" y="215.0" width="72.0" height="54.3" fill="#0f172a"/>
+<rect x="214.0" y="206.8" width="72.0" height="8.2" fill="#f97316"/>
+<rect x="214.0" y="202.2" width="72.0" height="4.6" fill="#16a34a"/>
+<text x="250.0" y="197.2" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">99.0 ms</text>
+<text x="250.0" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">PY-ORT</text>
+<text x="203.3" y="310" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#0f172a">192x224x6</text>
+<rect x="379.3" y="274.6" width="72.0" height="3.4" fill="#0ea5e9"/>
+<rect x="379.3" y="274.1" width="72.0" height="0.6" fill="#8b5cf6"/>
+<rect x="379.3" y="271.7" width="72.0" height="2.3" fill="#eab308"/>
+<rect x="379.3" y="235.9" width="72.0" height="35.8" fill="#0f172a"/>
+<rect x="379.3" y="230.4" width="72.0" height="5.5" fill="#f97316"/>
+<rect x="379.3" y="228.0" width="72.0" height="2.4" fill="#16a34a"/>
+<text x="415.3" y="223.0" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">65.3 ms</text>
+<text x="415.3" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">RS-ORT-B</text>
+<rect x="480.7" y="274.2" width="72.0" height="3.8" fill="#0ea5e9"/>
+<rect x="480.7" y="273.8" width="72.0" height="0.4" fill="#8b5cf6"/>
+<rect x="480.7" y="271.2" width="72.0" height="2.6" fill="#eab308"/>
+<rect x="480.7" y="235.1" width="72.0" height="36.1" fill="#0f172a"/>
+<rect x="480.7" y="228.4" width="72.0" height="6.7" fill="#f97316"/>
+<rect x="480.7" y="223.8" width="72.0" height="4.5" fill="#16a34a"/>
+<text x="516.7" y="218.8" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">70.8 ms</text>
+<text x="516.7" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">PY-ORT</text>
+<text x="470.0" y="310" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#0f172a">256x256x4</text>
+<rect x="646.0" y="273.4" width="72.0" height="4.6" fill="#0ea5e9"/>
+<rect x="646.0" y="272.7" width="72.0" height="0.7" fill="#8b5cf6"/>
+<rect x="646.0" y="267.2" width="72.0" height="5.5" fill="#eab308"/>
+<rect x="646.0" y="121.3" width="72.0" height="145.9" fill="#0f172a"/>
+<rect x="646.0" y="114.7" width="72.0" height="6.5" fill="#f97316"/>
+<rect x="646.0" y="111.9" width="72.0" height="2.8" fill="#16a34a"/>
+<text x="682.0" y="106.9" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">217.0 ms</text>
+<text x="682.0" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">RS-ORT-B</text>
+<rect x="747.3" y="271.9" width="72.0" height="6.1" fill="#0ea5e9"/>
+<rect x="747.3" y="271.4" width="72.0" height="0.5" fill="#8b5cf6"/>
+<rect x="747.3" y="264.5" width="72.0" height="6.9" fill="#eab308"/>
+<rect x="747.3" y="126.9" width="72.0" height="137.6" fill="#0f172a"/>
+<rect x="747.3" y="116.8" width="72.0" height="10.0" fill="#f97316"/>
+<rect x="747.3" y="111.9" width="72.0" height="4.9" fill="#16a34a"/>
+<text x="783.3" y="106.9" text-anchor="middle" font-family="Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f172a">217.0 ms</text>
+<text x="783.3" y="293" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">PY-ORT</text>
+<text x="736.7" y="310" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#0f172a">320x280x4</text>
+<rect x="110" y="330" width="12" height="12" rx="2" fill="#0ea5e9"/>
+<text x="127" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">Decode</text>
+<rect x="226" y="330" width="12" height="12" rx="2" fill="#8b5cf6"/>
+<text x="243" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">Preprocess</text>
+<rect x="342" y="330" width="12" height="12" rx="2" fill="#eab308"/>
+<text x="359" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">Tile / Stitch</text>
+<rect x="458" y="330" width="12" height="12" rx="2" fill="#0f172a"/>
+<text x="475" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">ORT Kernel</text>
+<rect x="574" y="330" width="12" height="12" rx="2" fill="#f97316"/>
+<text x="591" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">Postprocess</text>
+<rect x="690" y="330" width="12" height="12" rx="2" fill="#16a34a"/>
+<text x="707" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#1e293b">Atomic Write</text>
+</svg>

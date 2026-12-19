@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="325" viewBox="0 0 900 325" role="img">
+<defs>
+  <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>
+  </linearGradient>
+</defs>
+<rect width="900" height="325" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect width="900" height="52" rx="10" fill="url(#hdrGrad)"/>
+<rect y="42" width="900" height="10" fill="url(#hdrGrad)"/>
+<text x="20" y="24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">S2 Dynamic QUInt8 Quantization Ablation (Negative Speed Finding)</text>
+<text x="20" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#94a3b8">61% smaller artifact on disk, but +28–33% slower ORT latency and 451–1,381 flipped voxels/volume</text>
+<text x="246.0" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#0f172a">ORT Kernel Latency (ms — lower is faster)</text>
+<line x1="66" y1="86" x2="66" y2="251" stroke="#94a3b8"/>
+<line x1="66" y1="251" x2="426" y2="251" stroke="#94a3b8"/>
+<line x1="66" y1="251.0" x2="426" y2="251.0" stroke="#e2e8f0"/>
+<text x="59" y="254.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0</text>
+<line x1="66" y1="209.8" x2="426" y2="209.8" stroke="#e2e8f0"/>
+<text x="59" y="213.2" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">96</text>
+<line x1="66" y1="168.5" x2="426" y2="168.5" stroke="#e2e8f0"/>
+<text x="59" y="172.0" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">192</text>
+<line x1="66" y1="127.2" x2="426" y2="127.2" stroke="#e2e8f0"/>
+<text x="59" y="130.8" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">288</text>
+<line x1="66" y1="86.0" x2="426" y2="86.0" stroke="#e2e8f0"/>
+<text x="59" y="89.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">384</text>
+<rect x="82.0" y="210.7" width="36.0" height="40.3" rx="2" fill="#2563eb"/>
+<text x="100.0" y="206.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">94</text>
+<rect x="122.0" y="199.5" width="36.0" height="51.5" rx="2" fill="#8c1515"/>
+<text x="140.0" y="195.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">120</text>
+<text x="126.0" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">192x224x6</text>
+<rect x="202.0" y="224.3" width="36.0" height="26.7" rx="2" fill="#2563eb"/>
+<text x="220.0" y="220.3" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">62</text>
+<rect x="242.0" y="215.4" width="36.0" height="35.6" rx="2" fill="#8c1515"/>
+<text x="260.0" y="211.4" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">83</text>
+<text x="246.0" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">256x256x4</text>
+<rect x="322.0" y="144.6" width="36.0" height="106.4" rx="2" fill="#2563eb"/>
+<text x="340.0" y="140.6" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">248</text>
+<rect x="362.0" y="111.2" width="36.0" height="139.8" rx="2" fill="#8c1515"/>
+<text x="380.0" y="107.2" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#1e293b">325</text>
+<text x="366.0" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">320x280x4</text>
+<text x="684.0" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#0f172a">Foreground Dice vs FP32 Mask</text>
+<line x1="500" y1="86" x2="500" y2="251" stroke="#94a3b8"/>
+<line x1="500" y1="251" x2="868" y2="251" stroke="#94a3b8"/>
+<line x1="500" y1="251.0" x2="868" y2="251.0" stroke="#e2e8f0"/>
+<text x="493" y="254.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0.95</text>
+<line x1="500" y1="221.0" x2="868" y2="221.0" stroke="#e2e8f0"/>
+<text x="493" y="224.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0.96</text>
+<line x1="500" y1="191.0" x2="868" y2="191.0" stroke="#e2e8f0"/>
+<text x="493" y="194.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0.97</text>
+<line x1="500" y1="161.0" x2="868" y2="161.0" stroke="#e2e8f0"/>
+<text x="493" y="164.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0.98</text>
+<line x1="500" y1="131.0" x2="868" y2="131.0" stroke="#e2e8f0"/>
+<text x="493" y="134.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">0.99</text>
+<line x1="500" y1="101.0" x2="868" y2="101.0" stroke="#e2e8f0"/>
+<text x="493" y="104.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9" fill="#475569">1.00</text>
+<rect x="514.0" y="133.6" width="27.0" height="117.4" rx="2" fill="#ef4444"/>
+<rect x="544.0" y="120.2" width="27.0" height="130.8" rx="2" fill="#22c55e"/>
+<rect x="574.0" y="138.3" width="27.0" height="112.7" rx="2" fill="#3b82f6"/>
+<text x="561.3" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">192x224x6</text>
+<rect x="636.7" y="204.3" width="27.0" height="46.7" rx="2" fill="#ef4444"/>
+<rect x="666.7" y="204.6" width="27.0" height="46.4" rx="2" fill="#22c55e"/>
+<rect x="696.6" y="177.6" width="27.0" height="73.4" rx="2" fill="#3b82f6"/>
+<text x="684.0" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">256x256x4</text>
+<rect x="759.3" y="130.6" width="27.0" height="120.4" rx="2" fill="#ef4444"/>
+<rect x="789.3" y="195.8" width="27.0" height="55.2" rx="2" fill="#22c55e"/>
+<rect x="819.3" y="151.0" width="27.0" height="100.0" rx="2" fill="#3b82f6"/>
+<text x="806.7" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">320x280x4</text>
+<rect x="70" y="299" width="11" height="11" rx="2" fill="#2563eb"/><text x="86" y="308" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">FP32 (6.55 MB)</text>
+<rect x="200" y="299" width="11" height="11" rx="2" fill="#8c1515"/><text x="216" y="308" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">QUInt8 dynamic (2.55 MB, 0.75–0.78× speed)</text>
+<rect x="505" y="299" width="11" height="11" rx="2" fill="#ef4444"/><text x="521" y="308" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">LV pool</text>
+<rect x="590" y="299" width="11" height="11" rx="2" fill="#22c55e"/><text x="606" y="308" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">Myocardium</text>
+<rect x="690" y="299" width="11" height="11" rx="2" fill="#3b82f6"/><text x="706" y="308" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">RV pool</text>
+</svg>
