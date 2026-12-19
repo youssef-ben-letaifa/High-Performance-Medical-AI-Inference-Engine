@@ -22,27 +22,32 @@ Rather than claiming ``Rust is faster'' on neural-network kernels, MedInfer-RS a
 
 ## Architecture
 
-```text
-  NIfTI-1.1 (.nii / .nii.gz)
-          │
-          ▼
-  ┌─────────────────────────────────────────────────────────────────────────┐
-  │  medinfer-core  ──  ModelSpec · OrtKnobs · ToleranceTable · Provenance  │
-  └─────────────────────────────────────────────────────────────────────────┘
-     │                                                             │
-     ▼                                                             ▼
-  S01 Header   ──► S02 Decode   ──► S03-S04 Norm   ──► S05-S06 Tile (2D)
-  (medinfer-io)    (slope/inter)    (MinMax/ZScore)    (medinfer-tiling)
-                                                               │
-                                                               ▼
-  S10 Atomic Write ◄── S09 Softmax/Argmax ◄── S08 Stitch ◄── S07 ORT CPU
-  (temp+verify+mv)     (postprocessing)       (count avg)    (medinfer-runtime)
-                                                               ▲
-                                        Explicit DLL SHA-256 guard
-                                        (blocks System32 ORT 1.17)
-```
+![MedInfer-RS architecture showing NIfTI input, preprocessing, tiled ONNX Runtime inference, postprocessing, and verified output writing](docs/assets/architecture.svg)
 
 Every crate in the 8-crate workspace compiles with `#![forbid(unsafe_code)]`, zero `.unwrap()` or `.expect()` calls in library code, and zero warnings under `cargo clippy --workspace --locked --all-targets -- -D warnings`.
+
+## Results at a glance
+
+The figures below summarize the measured trade-offs. All examples use synthetic fixtures. The segmentation panel is illustrative and does not represent a clinical cohort.
+
+| Paired latency and memory | Cold start and peak memory |
+|---|---|
+| [![Paired ABBA-block confidence intervals for Rust and Python latency and memory ratios](docs/assets/forest_paired_ci.svg)](docs/BENCHMARK_REPORT.md) | [![Cold launch latency and peak resident memory comparison](docs/assets/e5_e6_cold_and_rss.svg)](docs/BENCHMARK_REPORT.md) |
+| [Open benchmark report](docs/BENCHMARK_REPORT.md) | [Open benchmark protocol](docs/BENCHMARK_PROTOCOL.md) |
+
+| Stage-level latency | Oversubscription behavior |
+|---|---|
+| [![Rust and Python in-process inference stage latency decomposition](docs/assets/e4_stage_decomposition.svg)](docs/BENCHMARK_REPORT.md) | [![Throughput impact of thread spinning under concurrency](docs/assets/e7_spinning_cliff.svg)](docs/BENCHMARK_REPORT.md) |
+| [Open benchmark report](docs/BENCHMARK_REPORT.md) | [Open benchmark report](docs/BENCHMARK_REPORT.md) |
+
+<details>
+<summary>View synthetic segmentation examples</summary>
+
+![Synthetic input, segmentation overlay, parity comparison, and numerical difference maps](docs/assets/synthetic_overlays_panel.png)
+
+These are generated phantom examples for engineering verification. No patient images or clinical cohort data are included.
+
+</details>
 
 ## Headline results (synthetic suite, identical `onnxruntime 1.31.0` DLL)
 
