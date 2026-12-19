@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use MedInfer-RS in your research, please cite it using the metadata below."
+title: "MedInfer-RS: A Conformance-Tested Rust Runtime for Geometry-Preserving Medical Image Segmentation Inference"
+version: 0.1.0
+date-released: 2026-12-19
+license: MIT
+authors:
+  - family-names: "TBD"
+    given-names: "Author"
+references:
+  - type: conference-paper
+    title: "Left-Ventricle Quantification Using Residual U-Net"
+    authors:
+      - family-names: "Kerfoot"
+        given-names: "Eric"
+      - family-names: "Clough"
+        given-names: "James"
+      - family-names: "Oksuz"
+        given-names: "Ilkay"
+      - family-names: "Lee"
+        given-names: "Jack"
+      - family-names: "King"
+        given-names: "Andrew P."
+      - family-names: "Schnabel"
+        given-names: "Julia A."
+    year: 2019
+    doi: "10.1007/978-3-030-12029-0_40"
+  - type: conference-paper
+    title: "Rigorous Benchmarking in Reasonable Time"
+    authors:
+      - family-names: "Kalibera"
+        given-names: "Tomas"
+      - family-names: "Jones"
+        given-names: "Richard"
+    year: 2013
+    doi: "10.1145/2464157.2464160"

@@ -66,7 +66,7 @@ def check_file(path: Path, valid_ids: set[str]) -> list[str]:
 
 def main(argv: list[str]) -> int:
     valid_ids = load_ledger_ids(LEDGER_PATH)
-    targets = [Path(a) for a in argv[1:]] if len(argv) > 1 else DEFAULT_TARGETS
+    targets = [Path(a).resolve() for a in argv[1:]] if len(argv) > 1 else DEFAULT_TARGETS
     all_errors: list[str] = []
     for target in targets:
         all_errors.extend(check_file(target, valid_ids))
