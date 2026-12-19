@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "file": "corrupt.nii.gz",
+      "expected_failure": "Invalid gzip stream / decompression failure"
+    },
+    {
+      "file": "truncated.nii",
+      "expected_failure": "Truncated NIfTI-1.1 header (100 < 348 bytes)"
+    },
+    {
+      "file": "nifti2.nii",
+      "expected_failure": "UnsupportedNiftiVersion (NIfTI-2, sizeof_hdr=540)"
+    },
+    {
+      "file": "two_file_magic.nii",
+      "expected_failure": "Unsupported two-file NIfTI magic 'ni1\\0' (single-file 'n+1\\0' required)"
+    },
+    {
+      "file": "unsupported_complex64.nii",
+      "expected_failure": "UnsupportedDatatype (datatype=32, complex64)"
+    },
+    {
+      "file": "has_nan.nii",
+      "expected_failure": "Non-finite voxel value (NaN)"
+    },
+    {
+      "file": "has_inf.nii",
+      "expected_failure": "Non-finite voxel value (+Inf)"
+    },
+    {
+      "file": "zero_pixdim.nii",
+      "expected_failure": "Invalid pixdim[1] = 0.0 (must be > 0)"
+    },
+    {
+      "file": "neg_pixdim.nii",
+      "expected_failure": "Invalid pixdim[2] = -1.5 (must be > 0)"
+    },
+    {
+      "file": "singular_affine.nii",
+      "expected_failure": "Singular active sform affine (|det| < 1e-12)"
+    },
+    {
+      "file": "empty_dim.nii",
+      "expected_failure": "Empty spatial dimension (dim[3] == 0)"
+    },
+    {
+      "file": "dim_2d.nii",
+      "expected_failure": "Unsupported dimensionality (dim[0] == 2, must be 3..=4)"
+    },
+    {
+      "file": "dim_5d.nii",
+      "expected_failure": "Unsupported dimensionality (dim[0] == 5, must be 3..=4)"
+    }
+  ]
+}

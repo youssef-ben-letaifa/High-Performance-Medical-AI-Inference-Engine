@@ -107,14 +107,15 @@ All parity checks (E1) and stage timers (E4) align on these 10 stage identifiers
 
 ## 7. Tolerance table
 
-Calibrated from E0 noise floor and PyTorch-vs-ORT export validation in Phase 2 (`docs/CONTRACTS.md` updated and re-tagged before Phase 6 evaluation):
+Calibrated from E0 noise floor (`artifacts/e0_noise_floor.json`, ledger `L-E0-001`) and PyTorch-vs-ORT export validation (`artifacts/onnx_validation_report.json`, ledger `L-TIERB-001`) on 2026-12-19, tagged `tolerances-frozen-v1` before Phase 6 evaluation:
 
-| Tier | Comparison | Metric | Initial rule / calibrated limit |
+| Tier | Comparison | Metric | Calibrated limit (frozen) |
 |---|---|---|---|
-| Tier A | Same graph, same ORT binary, same tensor (`RS-ORT-B` vs `PY-ORT`) | max abs diff on logits | `PENDING_E0` (formula: `max(1e-5, 10 * E0_noise_floor)`) |
-| Tier B | PyTorch vs ORT logits on calibration subset | max / mean abs diff | `PENDING_E0` (measured in Phase 2 export report) |
-| Tier C | End-to-end Rust vs MONAI labels | voxel agreement, per-class Dice, margin-explained flips | `PENDING_E0` (100% agreement on finite margin > 1e-4, flips reported with logit margin) |
+| Tier A | Same graph, same ORT binary, same tensor (`RS-ORT-B` vs `PY-ORT`) | max abs diff on logits | `<= 1.0e-5` (from `max(1e-5, 10 * E0_max)` where `E0_max = 0.0` across 9,437,184 voxels) |
+| Tier B (non-degenerate) | PyTorch vs ORT logits on 7 non-degenerate calibration tensors | max abs diff | `<= 0.0191783905` (2x observed max `0.0095891953` on `step_edge_blocks`; mean `6.99e-5`; 100.0% argmax agreement) |
+| Tier B (degenerate `constant_zero`) | PyTorch vs ORT logits on constant all-zero input | max abs diff | Documented exception (observed `73.70172882`, `1629` flips): 17 stacked `InstanceNormalization(eps=1e-5, track_running_stats=False)` amplify sub-ULP Conv rounding differences. Rust vs ORT (`RS-ORT-B` vs `PY-ORT`) MUST still satisfy Tier A `<= 1.0e-5`. |
+| Tier C | End-to-end Rust vs MONAI labels | voxel agreement, per-class Dice, margin-explained flips | `100%` agreement on non-degenerate voxels with finite logit margin `> 1e-4`; any flip reported with logit margin |
 | Geometry | Output NIfTI header vs input / nibabel oracle | `dim`, `pixdim`, `qform`, `sform`, `xyzt_units`, world coords | Exact integer match; affine/world coords `<= 1e-5` mm |
 | Stage 04 (`ScaleIntensity`) | Rust vs MONAI `float32` | max abs diff | `<= 1e-6` |
-| Stage 06/08 (Tiling) | Rust vs MONAI `SlidingWindowInferer` with identity predictor | max abs diff | `<= 1e-6` |
+| Stage 06/08 (Tiling) | Rust vs MONAI `SlidingWindowInferer` with identity/linear predictor | max abs diff | `<= 1e-6` |
 | Stage 09 (`softmax`) | Rust vs NumPy/PyTorch `float32` | max abs diff | `<= 1e-6` |

@@ -28,6 +28,9 @@ __pycache__/
 # Allow small in-repo synthetic tiny test graph (no medical weights)
 !tests/tiny_model/*.onnx
 
+# Generated binary fixture arrays (regenerated deterministically by tests/oracle/generate_fixtures.py)
+tests/fixtures/tiling/*.f32
+
 # OS / editor
 desktop.ini
 Thumbs.db
