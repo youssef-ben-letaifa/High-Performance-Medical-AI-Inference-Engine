@@ -13,7 +13,7 @@ Notice: **No badge has been awarded.** Each row is an honest self-assessment aga
 ## Systems-conference checklist items
 
 - Exact environment documented (Windows 11 Build 26300, Ryzen 9 270, 31.26 GiB RAM, `rustc 1.100.0`, `Python 3.11.9`, `onnxruntime 1.31.0`, `ort =2.0.0-rc.15`, Defender/power plan disclosed): **Yes** (`docs/ENVIRONMENT_AUDIT.md`, `results/raw/env_metadata.json`).
-- One-command synthetic entry point (`scripts/repro.ps1 -Quick`): **Yes** (created and verified in Phase 8).
+- One-command synthetic entry point (`scripts/repro.ps1 -Quick`): **Created and syntax-checked** (individual stages executed separately; clean fresh-clone end-to-end `-Quick` run has not yet been executed).
 - Hard-coded machine-specific paths avoided: **Yes** (all scripts resolve relative to `ROOT = Path(__file__).resolve().parent.parent`).
 - Specific versions/commits recorded: **Yes** (`Cargo.lock`, `python_reference/requirements.txt`, `prereg-v1`, `tolerances-frozen-v1`).
 - Long-term archive / DOI deposit: **No** (blocked pending user approval to publish).

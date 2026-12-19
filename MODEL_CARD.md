@@ -5,7 +5,7 @@
 ## Source and provenance
 
 - Bundle: `MONAI/ventricular_short_axis_3label`, version `0.3.5` (Hugging Face commit `eefc17c8e002cc8a567bbfce8f02d7d3116408f4`, last modified `2025-06-30`).
-- Bundle license: MIT License, Copyright (c) 2022 Eric Kerfoot (`models/ventricular_short_axis_3label/LICENSE`, SHA-256 `01ea14cc901750b4c6e766293d64c88c4b3448e5ba31634dda` — see `models/ventricular_short_axis_3label/SHA256SUMS.txt` for full manifest).
+- Bundle license: MIT License, Copyright (c) 2022 Eric Kerfoot (`models/ventricular_short_axis_3label/LICENSE`, SHA-256 `01ea14cc901750b4c6e766293d64c86698917653a3688c4b3448e5ba31634dda` — see `models/ventricular_short_axis_3label/SHA256SUMS.txt` for full manifest).
 - Weights are **not** committed to this repository (`models/` is git-ignored).
 - Primary reference: Kerfoot E., Clough J., Oksuz I., Lee J., King A.P., Schnabel J.A. (2019). *Left-Ventricle Quantification Using Residual U-Net*. STACOM 2018, Springer, pp. 371-380. DOI `10.1007/978-3-030-12029-0_40` (LNCS vol 11395 cited in bundle README).
 

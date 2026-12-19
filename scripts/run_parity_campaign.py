@@ -52,7 +52,9 @@ def compare_arrays(py_arr: np.ndarray, rs_raw_f32: Path) -> dict[str, float]:
     }
 
 
-def per_class_dice(ref: np.ndarray, cand: np.ndarray, num_classes: int = 4) -> dict[str, float | None]:
+def per_class_dice(
+    ref: np.ndarray, cand: np.ndarray, num_classes: int = 4
+) -> dict[str, float | None]:
     out: dict[str, float | None] = {}
     for c in range(num_classes):
         r = ref == c
@@ -157,7 +159,13 @@ def main() -> int:
 
         # Stage-wise numeric comparisons
         stage_checks: dict[str, dict[str, float]] = {}
-        for sname in ["S04_scale_intensity", "S05_slice_0", "S06_tile_0", "S07_logits_0", "S08_stitched_logits_0"]:
+        for sname in [
+            "S04_scale_intensity",
+            "S05_slice_0",
+            "S06_tile_0",
+            "S07_logits_0",
+            "S08_stitched_logits_0",
+        ]:
             py_npy = py_stages / f"{sname}.npy"
             rs_f32 = rs_stages / f"{sname}.f32"
             stage_checks[sname] = compare_arrays(np.load(py_npy), rs_f32)
@@ -204,13 +212,16 @@ def main() -> int:
             pt_res = subprocess.run(pt_cmd, cwd=ROOT, text=True, capture_output=True, env=full_env)
             if pt_res.returncode == 0:
                 pt_logits = np.load(pt_stages / "S07_logits_0.npy")
-                rs_logits = np.fromfile(rs_stages / "S07_logits_0.f32", dtype="<f4").reshape(pt_logits.shape)
+                rs_logits = np.fromfile(
+                    rs_stages / "S07_logits_0.f32", dtype="<f4"
+                ).reshape(pt_logits.shape)
                 pt_lbl = np.asarray(nib.load(str(pt_mask)).dataobj, dtype=np.uint8)
                 pt_mismatch = int(np.sum(pt_lbl != rs_lbl))
                 # Logit margin on first slice for any flips
-                stitched_rs = np.fromfile(rs_stages / "S08_stitched_logits_0.f32", dtype="<f4").reshape(
-                    np.load(py_stages / "S08_stitched_logits_0.npy").shape
-                )
+                s08_shape = np.load(py_stages / "S08_stitched_logits_0.npy").shape
+                stitched_rs = np.fromfile(
+                    rs_stages / "S08_stitched_logits_0.f32", dtype="<f4"
+                ).reshape(s08_shape)
                 torch_cmp = {
                     "s07_max_abs_diff": float(np.max(np.abs(pt_logits - rs_logits))),
                     "s07_mean_abs_diff": float(np.mean(np.abs(pt_logits - rs_logits))),
@@ -252,7 +263,8 @@ def main() -> int:
         )
 
     # E8 CLI robustness on all 13 hostile fixtures
-    hostile_manifest = json.loads((ROOT / "tests" / "fixtures" / "hostile" / "hostile_manifest.json").read_text())
+    hostile_path = ROOT / "tests" / "fixtures" / "hostile" / "hostile_manifest.json"
+    hostile_manifest = json.loads(hostile_path.read_text())
     e8_results: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)

@@ -12,7 +12,7 @@ Real clinical cohort (ACDC): `NOT RUN` (no external dataset supplied in `data/`)
 | H1 Parity | All 10 stages pass frozen tolerances | `0.0` max abs diff vs `PY-ORT` across all 6 volumes (`5,122,048` voxels, `L-PARITY-001`) | **Supported** |
 | H2 ORT non-inferiority | `T_ort(RS/PY)` 95% CI upper bound `<= 1.05` | Point ratios `1.006` to `1.028` (`L-E4-001`); 95% CIs `[0.55, 1.91]` due to Balanced power-plan drift across 2 sessions | **Inconclusive** (point estimates within `+3%`, CI too wide) |
 | H3 Non-network stages | `T_non_ort(RS/PY)` 95% CI upper bound `< 1.00` | Point ratios `0.627` to `0.743` (`L-E4-001`); CI `< 1.00` on `sa_192x224x6` (`[0.415, 0.931]`), slightly above `1.00` on other 4 volumes (`1.04` to `1.10`) | **Partially supported** |
-| H4 Cold process start-up | Cold wall `RS/PY` 95% CI upper bound `< 1.00` | Upper CI bound `< 0.95` on all 5 volumes (`0.270` to `0.640`, `L-E5-001`); `PY-TORCH` `5282` to `5548` ms (`L-E5-001`) | **Supported** |
+| H4 Cold process start-up | Cold wall `RS/PY` 95% CI upper bound `< 1.00` | Point ratios `0.270` to `0.640` with upper 95% CI bounds `0.410` to `0.948` (`< 1.00` on all 5 volumes, `L-E5-001`); `PY-TORCH` `5282` to `5548` ms (`L-E5-001`) | **Supported** |
 | H5 Memory and 4D bound | Peak RSS `RS/PY` CI `< 1.00`; flat across `T` | Ratios `0.579` to `0.602`, upper CI `<= 0.603` (`L-E6-001`); `RS-ORT-B` `56.93 MiB` (`T=4`) vs `56.90 MiB` (`T=12`, `L-E6-001`) | **Supported** |
 | H6 Concurrency optimum | Interior peak below max oversubscription | Monotonic rise up to `(w=8, t=2)` (`44.48 slices/s` Rust, `22.47 slices/s` Python, `L-E7-001`) | **Falsified in tested grid** (never exceeded 16 total threads) |
 
