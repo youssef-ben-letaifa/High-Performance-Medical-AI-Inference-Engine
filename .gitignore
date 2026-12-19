@@ -42,3 +42,12 @@ Thumbs.db
 .idea/
 *.tmp
 *.partial
+
+# Draft manuscript and related-work notes are maintained locally, not published
+/paper/
+/docs/ENVIRONMENT_AUDIT.md
+/docs/INITIAL_BLOCKERS.md
+/docs/TOOLING_AUDIT.md
+/docs/PLAN.md
+/docs/PRIOR_WORK_DELTA.md
+/docs/RELATED_WORK_MATRIX.md
