@@ -47,7 +47,7 @@ def check_file(path: Path, valid_ids: set[str]) -> list[str]:
         if stripped.startswith("```"):
             in_fence = not in_fence
             continue
-        if in_fence or stripped.startswith("#"):
+        if in_fence or stripped.startswith("#") or stripped.startswith("!["):
             continue
         # Check referenced IDs exist
         referenced = LEDGER_ID_RE.findall(line)

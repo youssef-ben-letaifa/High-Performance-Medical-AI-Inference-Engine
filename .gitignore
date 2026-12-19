@@ -31,6 +31,9 @@ __pycache__/
 # Generated binary fixture arrays (regenerated deterministically by tests/oracle/generate_fixtures.py)
 tests/fixtures/tiling/*.f32
 
+# Local untracked LaTeX technical report
+/Technical report/
+
 # OS / editor
 desktop.ini
 Thumbs.db
