@@ -28,24 +28,30 @@ Every crate in the 8-crate workspace compiles with `#![forbid(unsafe_code)]`, ze
 
 ## Results at a glance
 
-The figures below summarize the measured trade-offs. All examples use synthetic fixtures. The segmentation panel is illustrative and does not represent a clinical cohort.
+The figures summarize measured performance on synthetic fixtures. Each chart links to the benchmark report. The image panel is illustrative and does not represent a clinical cohort.
 
-| Paired latency and memory | Cold start and peak memory |
-|---|---|
-| [![Paired ABBA-block confidence intervals for Rust and Python latency and memory ratios](docs/assets/forest_paired_ci.svg)](docs/BENCHMARK_REPORT.md) | [![Cold launch latency and peak resident memory comparison](docs/assets/e5_e6_cold_and_rss.svg)](docs/BENCHMARK_REPORT.md) |
-| [Open benchmark report](docs/BENCHMARK_REPORT.md) | [Open benchmark protocol](docs/BENCHMARK_PROTOCOL.md) |
+### Paired latency and memory
 
-| Stage-level latency | Oversubscription behavior |
-|---|---|
-| [![Rust and Python in-process inference stage latency decomposition](docs/assets/e4_stage_decomposition.svg)](docs/BENCHMARK_REPORT.md) | [![Throughput impact of thread spinning under concurrency](docs/assets/e7_spinning_cliff.svg)](docs/BENCHMARK_REPORT.md) |
-| [Open benchmark report](docs/BENCHMARK_REPORT.md) | [Open benchmark report](docs/BENCHMARK_REPORT.md) |
+[![Paired ABBA-block confidence intervals for Rust and Python latency and memory ratios](docs/assets/forest_paired_ci.svg)](docs/BENCHMARK_REPORT.md)
+
+### Cold start and peak memory
+
+[![Cold launch latency and peak resident memory comparison](docs/assets/e5_e6_cold_and_rss.svg)](docs/BENCHMARK_REPORT.md)
+
+### Stage-level latency
+
+[![Rust and Python in-process inference stage latency decomposition](docs/assets/e4_stage_decomposition.svg)](docs/BENCHMARK_REPORT.md)
+
+### Oversubscription behavior
+
+[![Throughput impact of thread spinning under concurrency](docs/assets/e7_spinning_cliff.svg)](docs/BENCHMARK_REPORT.md)
 
 <details>
 <summary>View synthetic segmentation examples</summary>
 
 ![Synthetic input, segmentation overlay, parity comparison, and numerical difference maps](docs/assets/synthetic_overlays_panel.png)
 
-These are generated phantom examples for engineering verification. No patient images or clinical cohort data are included.
+Generated phantom examples for engineering verification. No patient images or clinical cohort data are included.
 
 </details>
 

@@ -7,7 +7,7 @@
 <rect width="900" height="355" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect width="900" height="52" rx="10" fill="url(#hdrGrad)"/>
 <rect y="42" width="900" height="10" fill="url(#hdrGrad)"/>
-<text x="20" y="24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">E7 Concurrency Scaling & Thread-Spinning Cliff</text>
+<text x="20" y="24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">E7 Concurrency Scaling &amp; Thread-Spinning Cliff</text>
 <text x="20" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#94a3b8">16 concurrent sa_320x280x4 cases (64 slices) · Disabling allow_spinning eliminates oversubscription collapse</text>
 <line x1="70" y1="80" x2="70" y2="273" stroke="#94a3b8"/>
 <line x1="70" y1="273" x2="865" y2="273" stroke="#94a3b8"/>
