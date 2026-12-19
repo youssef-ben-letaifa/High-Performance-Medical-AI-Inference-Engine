@@ -10,14 +10,15 @@ use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand, ValueEnum};
 use medinfer_benchmark::{BenchmarkSample, StageTimer, write_json_pretty};
 use medinfer_core::{
-    GraphOptLevel, OrtExecutionMode, OrtKnobs, PipelineConfig, ToleranceTable, sha256_file,
+    GraphOptLevel, ModelSpec, NormalizationMode, OrtExecutionMode, OrtKnobs, PipelineConfig,
+    ToleranceTable, sha256_file,
 };
 use medinfer_io::{
     NiftiVolume, inspect_nifti_header, read_nifti, read_nifti_frame_3d, read_nifti_frame_count,
     write_mask_nifti_3d_atomic, write_mask_nifti_4d_atomic, write_mask_nifti_4d_streaming_atomic,
 };
 use medinfer_postprocessing::logits_to_mask_2d;
-use medinfer_preprocessing::{extract_slice_2d, scale_intensity_3d};
+use medinfer_preprocessing::{extract_slice_2d, normalize_3d};
 use medinfer_runtime::OrtSession;
 use medinfer_tiling::run_sliding_window_2d;
 use ndarray::{Array3, Array4};
@@ -89,6 +90,9 @@ enum Commands {
         /// Optional expected lowercase SHA-256 digest of the ONNX Runtime DLL.
         #[arg(long)]
         expected_dll_sha256: Option<String>,
+        /// Optional declarative ModelSpec JSON overriding ROI/overlap/normalization/channels.
+        #[arg(long)]
+        model_spec: Option<PathBuf>,
         /// Controlled arm label recorded in provenance.
         #[arg(long, default_value = "RS-ORT-B")]
         arm: String,
@@ -298,6 +302,7 @@ fn infer_single_frame_3d(
     vol_ijk: &Array3<f32>,
     session: &mut OrtSession,
     cfg: &PipelineConfig,
+    norm_mode: NormalizationMode,
     timer: &mut StageTimer,
     save_stages_dir: Option<&Path>,
     frame_index: usize,
@@ -305,8 +310,8 @@ fn infer_single_frame_3d(
     let shape = vol_ijk.shape();
     let (ni, nj, nk) = (shape[0], shape[1], shape[2]);
 
-    // S03/S04: global intensity scaling for this 3D frame
-    let scaled_ijk = timer.time_pre(|| scale_intensity_3d(vol_ijk));
+    // S03/S04: global intensity normalization for this 3D frame
+    let scaled_ijk = timer.time_pre(|| normalize_3d(vol_ijk, norm_mode));
     if let Some(dir) = save_stages_dir
         && frame_index == 0
     {
@@ -442,6 +447,7 @@ fn run_infer(
     output: Option<PathBuf>,
     ort_dll: Option<PathBuf>,
     expected_dll_sha256: Option<String>,
+    model_spec: Option<PathBuf>,
     arm: String,
     intra_threads: usize,
     inter_threads: usize,
@@ -465,12 +471,18 @@ fn run_infer(
         arena,
         mem_pattern,
     )?;
-    let cfg = PipelineConfig {
-        roi_size: [roi_size, roi_size],
-        overlap,
-        ..PipelineConfig::default()
+    let (cfg, norm_mode) = if let Some(spec_path) = &model_spec {
+        let spec = ModelSpec::from_json_file(spec_path)?;
+        (spec.pipeline, spec.normalization)
+    } else {
+        let cfg = PipelineConfig {
+            roi_size: [roi_size, roi_size],
+            overlap,
+            ..PipelineConfig::default()
+        };
+        cfg.validate()?;
+        (cfg, NormalizationMode::MinMax01)
     };
-    cfg.validate()?;
 
     let mut session = OrtSession::load(
         &model,
@@ -497,6 +509,7 @@ fn run_infer(
                     &frame.data,
                     &mut session,
                     &cfg,
+                    norm_mode,
                     &mut timer,
                     save_stages_dir.as_deref(),
                     t,
@@ -527,6 +540,7 @@ fn run_infer(
                     &frame.data,
                     &mut session,
                     &cfg,
+                    norm_mode,
                     &mut timer,
                     save_stages_dir.as_deref(),
                     t,
@@ -541,6 +555,7 @@ fn run_infer(
                     &v3.data,
                     &mut session,
                     &cfg,
+                    norm_mode,
                     &mut timer,
                     save_stages_dir.as_deref(),
                     0,
@@ -570,6 +585,7 @@ fn run_infer(
                         &frame_3d,
                         &mut session,
                         &cfg,
+                        norm_mode,
                         &mut timer,
                         save_stages_dir.as_deref(),
                         t,
@@ -780,6 +796,7 @@ fn main() -> Result<()> {
             output,
             ort_dll,
             expected_dll_sha256,
+            model_spec,
             arm,
             intra_threads,
             inter_threads,
@@ -800,6 +817,7 @@ fn main() -> Result<()> {
             output,
             ort_dll,
             expected_dll_sha256,
+            model_spec,
             arm,
             intra_threads,
             inter_threads,

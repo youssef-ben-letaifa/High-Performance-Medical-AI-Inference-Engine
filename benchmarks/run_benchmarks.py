@@ -391,7 +391,8 @@ def run_e7_scaling(env_meta: dict[str, Any]) -> None:
     if out_file.exists():
         out_file.unlink()
     in_path = SYNTH_DIR / "sa_320x280x4.nii.gz"
-    grid = [(1, 1), (1, 4), (1, 8), (2, 4), (4, 2), (4, 4), (8, 2)]
+    # Extends past 16 logical processors (up to 64 total threads = 4x oversubscription) to probe H6 knee.
+    grid = [(1, 1), (1, 4), (1, 8), (2, 4), (4, 2), (4, 4), (8, 2), (8, 4), (16, 2), (16, 4)]
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         for arm in ["RS-ORT-B", "PY-ORT"]:
@@ -400,13 +401,15 @@ def run_e7_scaling(env_meta: dict[str, Any]) -> None:
                     def one_job(job_id: int) -> tuple[int, int, int, str]:
                         om = tmp_path / f"e7_{arm}_{workers}_{threads}_{spinning}_{job_id}.nii.gz"
                         tj = tmp_path / f"e7_{arm}_{workers}_{threads}_{spinning}_{job_id}.json"
-                        c = cmd_for_arm(arm, in_path, om, tj, intra_threads=threads, spinning=spinning)
+                        c = cmd_for_arm(
+                            arm, in_path, om, tj, intra_threads=threads, spinning=spinning
+                        )
                         rc, _, err, wus, pws = run_subprocess_measured(
                             c, env=py_env() if arm.startswith("PY") else None
                         )
                         return rc, wus, pws, err
 
-                    total_cases = 8
+                    total_cases = 16
                     t0 = time.perf_counter_ns()
                     with ThreadPoolExecutor(max_workers=workers) as ex:
                         res = list(ex.map(one_job, range(total_cases)))
@@ -423,6 +426,7 @@ def run_e7_scaling(env_meta: dict[str, Any]) -> None:
                         "total_slices": total_slices,
                         "workers": workers,
                         "intra_threads": threads,
+                        "total_threads": workers * threads,
                         "spinning": spinning,
                         "batch_wall_us": batch_wall_us,
                         "slices_per_sec": throughput,
@@ -430,11 +434,54 @@ def run_e7_scaling(env_meta: dict[str, Any]) -> None:
                         "failures": failures,
                         "excluded_reason": None if failures == 0 else f"{failures} worker failures",
                         "git_commit": env_meta["git_commit"],
+                        "python_exe_measured": str(VENV_PY),
                     }
                     append_jsonl(out_file, rec)
                     print(
-                        f"[E7] {arm} w={workers} t={threads} spin={spinning}: "
-                        f"{throughput:.2f} slices/s batch={batch_wall_us/1000:.0f}ms fail={failures}"
+                        f"[E7] {arm} w={workers} t={threads} (tot={workers*threads}) spin={spinning}: "
+                        f"{throughput:.2f} slices/s batch={batch_wall_us/1000:.0f}ms "
+                        f"max_rss={max_rss/(1024*1024):.1f}MiB fail={failures}"
+                    )
+
+
+def run_e9_graph_opt(env_meta: dict[str, Any]) -> None:
+    out_file = RAW_DIR / "e9_graph_opt.jsonl"
+    if out_file.exists():
+        out_file.unlink()
+    in_path = SYNTH_DIR / "sa_256x256x4.nii.gz"
+    levels = ["disable", "basic", "extended", "all"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        for level in levels:
+            for rep in range(3):
+                for b_idx, arm in enumerate(["RS-ORT-B", "PY-ORT", "PY-ORT", "RS-ORT-B"]):
+                    om = tmp_path / f"e9_{level}_{rep}_{b_idx}_{arm}.nii.gz"
+                    tj = tmp_path / f"e9_{level}_{rep}_{b_idx}_{arm}.json"
+                    cmd = cmd_for_arm(arm, in_path, om, tj, intra_threads=4, spinning=0)
+                    cmd.extend(["--graph-opt", level])
+                    rc, _, err, wall_us, peak_ws = run_subprocess_measured(
+                        cmd, env=py_env() if arm.startswith("PY") else None
+                    )
+                    rec: dict[str, Any] = {
+                        "experiment": "E9",
+                        "graph_opt": level,
+                        "rep": rep,
+                        "block_idx": b_idx,
+                        "arm": arm,
+                        "volume": in_path.name,
+                        "returncode": rc,
+                        "wall_us": wall_us,
+                        "peak_ws_bytes": peak_ws,
+                        "git_commit": env_meta["git_commit"],
+                        "excluded_reason": None if rc == 0 else err.strip()[:200],
+                    }
+                    if rc == 0 and tj.exists():
+                        rec["timings"] = json.loads(tj.read_text(encoding="utf-8"))
+                    append_jsonl(out_file, rec)
+                    ort_ms = rec["timings"]["ort_us"] / 1000.0 if rc == 0 else -1.0
+                    print(
+                        f"[E9] opt={level} r={rep} b={b_idx} {arm}: "
+                        f"ort={ort_ms:.1f}ms wall={wall_us/1000:.1f}ms rc={rc}"
                     )
 
 
@@ -443,6 +490,8 @@ def main() -> int:
     parser.add_argument("--quick", action="store_true", help="Compact dimensioning/quick counts")
     parser.add_argument("--skip-e7", action="store_true")
     parser.add_argument("--only-e456", action="store_true", help="Re-run only E4/E5/E6 pipeline suite")
+    parser.add_argument("--only-e7", action="store_true", help="Re-run only extended E7 scaling grid")
+    parser.add_argument("--only-e9", action="store_true", help="Run E9 graph-optimization ablation")
     args = parser.parse_args()
 
     actual_dll_sha = sha256_file(ORT_DLL)
@@ -460,11 +509,18 @@ def main() -> int:
     execs_per_session = 2 if args.quick else 3
     cooldown_s = 2.0 if args.quick else 6.0
 
-    if not args.only_e456:
-        run_e3_binding(e3_iters, sessions=sessions, execs_per_session=execs_per_session, env_meta=env_meta)
-    run_e4_e5_e6(sessions=sessions, execs_per_session=execs_per_session, cooldown_s=cooldown_s, env_meta=env_meta)
-    if not args.skip_e7 and not args.only_e456:
+    if args.only_e7:
         run_e7_scaling(env_meta=env_meta)
+    elif args.only_e9:
+        run_e9_graph_opt(env_meta=env_meta)
+    elif args.only_e456:
+        run_e4_e5_e6(sessions=sessions, execs_per_session=execs_per_session, cooldown_s=cooldown_s, env_meta=env_meta)
+    else:
+        run_e3_binding(e3_iters, sessions=sessions, execs_per_session=execs_per_session, env_meta=env_meta)
+        run_e4_e5_e6(sessions=sessions, execs_per_session=execs_per_session, cooldown_s=cooldown_s, env_meta=env_meta)
+        if not args.skip_e7:
+            run_e7_scaling(env_meta=env_meta)
+            run_e9_graph_opt(env_meta=env_meta)
     print("Benchmark suite complete. Raw logs under results/raw/.")
     return 0
 

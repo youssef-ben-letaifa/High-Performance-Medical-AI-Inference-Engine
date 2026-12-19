@@ -1,0 +1,16 @@
+{
+  "name": "synthetic_basicunet_128_zscore_5cls",
+  "input_name": "image",
+  "output_name": "segmentation_logits",
+  "normalization": "z_score",
+  "pipeline": {
+    "roi_size": [128, 128],
+    "slice_dim": 2,
+    "overlap": 0.25,
+    "cval": 0.0,
+    "in_channels": 1,
+    "out_channels": 5,
+    "class_names": ["bg", "cls_1", "cls_2", "cls_3", "cls_4"]
+  },
+  "notes": "Stretch S1 runtime-generality proof: MONAI BasicUNet 2D with seeded random weights, z-score normalization, 128x128 ROI, 5 classes, non-default tensor names. Not clinically trained."
+}

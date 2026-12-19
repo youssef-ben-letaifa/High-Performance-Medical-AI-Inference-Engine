@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 //! MONAI-equivalent intensity scaling and layout transforms.
 
-use medinfer_core::MedInferError;
+use medinfer_core::{MedInferError, NormalizationMode};
 use ndarray::{Array, Array2, Array3, Array4, Axis, Dimension};
 
 /// Insert a leading channel axis yielding shape `(1, I, J, K)`.
@@ -64,6 +64,41 @@ fn scale_intensity_nd<D: Dimension>(volume: &Array<f32, D>) -> Array<f32, D> {
     } else {
         let range = maxa - mina;
         volume.mapv(|v| (v - mina) / range)
+    }
+}
+
+/// Apply global z-score normalization `(x - mean) / std` over a 3D `f32` volume.
+///
+/// Uses `f64` accumulation for mean and population variance (`ddof = 0`) and casts back to `f32`.
+/// Returns all `0.0` when `std == 0.0`.
+pub fn zscore_3d(volume: &Array3<f32>) -> Array3<f32> {
+    let n = volume.len();
+    if n == 0 {
+        return volume.clone();
+    }
+    let sum: f64 = volume.iter().map(|&v| f64::from(v)).sum();
+    let mean = sum / (n as f64);
+    let var: f64 = volume
+        .iter()
+        .map(|&v| {
+            let d = f64::from(v) - mean;
+            d * d
+        })
+        .sum::<f64>()
+        / (n as f64);
+    let std = var.sqrt();
+    if std == 0.0 || !std.is_finite() {
+        return volume.mapv(|v| v * 0.0);
+    }
+    volume.mapv(|v| ((f64::from(v) - mean) / std) as f32)
+}
+
+/// Dispatch intensity normalization according to declarative [`NormalizationMode`].
+pub fn normalize_3d(volume: &Array3<f32>, mode: NormalizationMode) -> Array3<f32> {
+    match mode {
+        NormalizationMode::MinMax01 => scale_intensity_3d(volume),
+        NormalizationMode::ZScore => zscore_3d(volume),
+        NormalizationMode::None => volume.clone(),
     }
 }
 

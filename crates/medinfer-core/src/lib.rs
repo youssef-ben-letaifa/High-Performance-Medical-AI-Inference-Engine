@@ -275,6 +275,61 @@ impl PipelineConfig {
     }
 }
 
+/// Intensity normalization policy supported by declarative `ModelSpec`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NormalizationMode {
+    /// Global volume min-max scaling to `[0.0, 1.0]` (MONAI `ScaleIntensity`).
+    MinMax01,
+    /// Global volume z-score normalization `(x - mean) / std` (returns `0.0` when `std == 0`).
+    ZScore,
+    /// No intensity scaling (raw float32 voxels).
+    None,
+}
+
+/// Declarative, model-agnostic specification loaded from JSON (`--model-spec`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ModelSpec {
+    /// Short model identifier recorded in provenance/logs.
+    pub name: String,
+    /// Input tensor name in the ONNX graph.
+    pub input_name: String,
+    /// Output tensor name in the ONNX graph.
+    pub output_name: String,
+    /// Normalization applied to each 3D volume before slicing.
+    pub normalization: NormalizationMode,
+    /// Pipeline layout, tiling, and class metadata.
+    pub pipeline: PipelineConfig,
+    /// Optional non-clinical/research note.
+    #[serde(default)]
+    pub notes: String,
+}
+
+impl ModelSpec {
+    /// Load and validate a `ModelSpec` from a JSON file.
+    pub fn from_json_file(path: &Path) -> Result<Self, MedInferError> {
+        let raw = std::fs::read_to_string(path)?;
+        let spec: Self = serde_json::from_str(&raw)?;
+        spec.validate()?;
+        Ok(spec)
+    }
+
+    /// Validate spec identifiers and underlying `PipelineConfig`.
+    pub fn validate(&self) -> Result<(), MedInferError> {
+        if self.name.trim().is_empty() {
+            return Err(MedInferError::InvalidConfig(
+                "ModelSpec.name must be non-empty".to_string(),
+            ));
+        }
+        if self.input_name.trim().is_empty() || self.output_name.trim().is_empty() {
+            return Err(MedInferError::InvalidConfig(
+                "ModelSpec tensor names must be non-empty".to_string(),
+            ));
+        }
+        self.pipeline.validate()
+    }
+}
+
 /// Frozen calibrated tolerances from `docs/CONTRACTS.md` tag `tolerances-frozen-v1`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ToleranceTable {
